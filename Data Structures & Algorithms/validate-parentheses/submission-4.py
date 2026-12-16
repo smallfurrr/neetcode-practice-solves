@@ -1,0 +1,18 @@
+
+class Solution:
+    def isValid(self, s: str) -> bool:
+        pairs = {
+            '(': ')',
+            '{': '}',
+            '[': ']'
+        }
+
+        stack = []
+
+        for bracket in s: 
+            if bracket in pairs:
+                stack.append(bracket)
+            elif not stack or pairs[stack.pop()] != bracket: 
+                return False
+        
+        return len(stack) == 0
